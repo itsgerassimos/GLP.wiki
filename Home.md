@@ -73,3 +73,17 @@ I am thinking of achieving this in the parser rather than the standard library f
 Problems with asynchronous function calling from the standard library rather than the call instead (Maybe I should add an async function option/function that calls functions asynchronously or even a special keyword if that doesn't 1) go against the GLANG philosophy 2) is friendly to the parser and doesn't produce more issues with types and strings)
 Separation of **GLP engine - native functions** like makeFunction, if, ifelse, while, for, create, set founded in https://github.com/itsgerassimos/GLP/blob/main/modules/processes/generator/generator.js 
 that are essential as the core of the language, from **JS library - native** library functions found in https://github.com/itsgerassimos/GLP/blob/main/modules/libraries/std-raw.js
+
+## Current Philosophy-Wise Goals
+
+The only step against only-through the standard-library expandability of the language are certain features that need to be implemented on the parser (for separation of concepts OR technological reasons). For example it would not make sense not to implement the makeFunction function on the parser and make a library handle it. So, what needs to be done? Collect all the native features that need to be made beyond the scope of any library and work on them on the parser. (not implemented) examples could include asynchronous functions / imports.
+
+## Turing Completeness
+
+As GLP transplies to native-JS, the steps for achieving Turing-Completeness would involve writing each JS line on GLP until encountering what cannot be done and add it to the engine. It is planned to be completed.
+
+When all necessary parsing features are implemented, integration of external libraries will be the next step.
+
+## How I made GLP GLANG
+
+The core of GLP GLANG was made in the span of 1-3 days at night hours, including the writing of the documentation. The only language used was node-JS and the pkg package for compiling the binaries. I created the language without following any strict guidelines the way I thought features should be implemented, the first build for it to just work and adjusting the next ones for a more clear workflow.
